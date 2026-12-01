@@ -2,9 +2,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ .Release.Name }}
+  name: {{ .Values.appName }}-ingress
   labels:
-    app: nginx-gitops
+    app: {{ .Values.appName }}
 spec:
   ingressClassName: nginx
   rules:
@@ -15,7 +15,7 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: {{ .Release.Name }}
+            name: {{ .Values.appName }}
             port:
-              number: {{ .Values.service.port }}
+              number: 80
 {{- end }}
