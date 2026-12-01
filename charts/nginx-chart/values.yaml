@@ -5,3 +5,6 @@ image:
   tag: 1.29-alpine
 service:
   nodePort: 32080
+ingress:
+  enabled: true
+  host: nginx.local
